@@ -1,0 +1,37 @@
+DROP TABLE IF EXISTS Genres;
+DROP TABLE IF EXISTS Conditions;
+DROP TABLE IF EXISTS Books;
+
+CREATE TABLE Genres (
+    GenreID INTEGER PRIMARY KEY AUTOINCREMENT,
+    GenreName TEXT NOT NULL
+);
+
+CREATE TABLE Conditions (
+    ConditionID INTEGER PRIMARY KEY AUTOINCREMENT,
+    ConditionLabel TEXT NOT NULL
+);
+
+CREATE TABLE Books (
+    BookID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Title TEXT NOT NULL,
+    Author TEXT NOT NULL,
+    GenreID INTEGER,
+    ConditionID INTEGER,
+    QuantityInStock INTEGER,
+    SellingPrice REAL,
+    FOREIGN KEY (GenreID) REFERENCES Genres(GenreID),
+    FOREIGN KEY (ConditionID) REFERENCES Conditions(ConditionID)
+);
+
+INSERT INTO Genres (GenreName) VALUES
+('Fiction'), ('Non-fiction'), ('Science'), ('Biography');
+
+INSERT INTO Conditions (ConditionLabel) VALUES
+('New'), ('Used - Good'), ('Used - Fair');
+
+INSERT INTO Books (Title, Author, GenreID, ConditionID, QuantityInStock, SellingPrice) VALUES
+('The Great Gatsby', 'F. Scott Fitzgerald', 1, 1, 5, 10.99),
+('A Brief History of Time', 'Stephen Hawking', 3, 2, 3, 14.50),
+('Educated', 'Tara Westover', 2, 1, 4, 12.75),
+('Steve Jobs', 'Walter Isaacson', 4, 2, 2, 13.25);
